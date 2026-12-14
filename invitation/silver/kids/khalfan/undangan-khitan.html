@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasyakuran Khitanan Hisyam</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--ink:#1d2340;--sky:#62c8ff;--grass:#4cb944;--dirt:#9a5b32;--sun:#ffd23f;--red:#ff5a4e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:600 16px/1.6 Nunito,sans-serif;color:var(--ink);background:var(--ink)}
+body.lock{overflow:hidden}
+main{max-width:430px;margin:auto;overflow:hidden;background:var(--sky)}
+h1,h2,.big{font-family:'Lilita One',sans-serif;font-weight:400;line-height:1.15}
+section{position:relative;padding:48px 22px;text-align:center}
+.outline{color:#fff;text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+h1{font-size:42px}h2{font-size:30px;margin-bottom:14px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:14px;box-shadow:0 9px 0 var(--ink);padding:24px 18px}
+.btn{display:inline-block;font:400 19px 'Lilita One',sans-serif;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 6px 0 var(--ink);padding:12px 24px;text-decoration:none;cursor:pointer}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+#cover{position:fixed;inset:0;z-index:20;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px;transition:transform .8s cubic-bezier(.7,-.3,.3,1)}
+#cover.go{transform:translateY(-110%)}
+#xp{position:fixed;top:0;left:0;height:8px;width:0;background:var(--sun);border-bottom:2px solid var(--ink);z-index:10}
+#mus{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;width:52px;height:52px;padding:0;display:none}
+.cloud{position:absolute;width:90px;height:26px;background:#fff;animation:drift 18s linear infinite}
+.cloud::before{content:"";position:absolute;left:20px;top:-18px;width:44px;height:20px;background:#fff}
+.cube{position:absolute;width:30px;height:30px;background:var(--red);border:3px solid var(--ink);box-shadow:inset -7px -7px 0 #0003;animation:float 4s ease-in-out infinite}
+.ground{height:52px;background:linear-gradient(var(--grass) 20px,#0000 0),repeating-linear-gradient(90deg,var(--dirt) 0 26px,#874e29 26px 52px);border-top:4px solid var(--ink)}
+.row{display:flex;justify-content:center;gap:14px;align-items:flex-end}
+.char{--s:#fff;--p:#2f4b8f;--k:#e8b48a;position:relative;width:90px;height:150px;flex:none;animation:hop 1.4s ease-in-out infinite}
+.char i{position:absolute;display:block;box-shadow:inset -6px -4px 0 #0002;border:2px solid var(--ink)}
+.peci{left:22px;top:0;width:46px;height:17px;background:#20202a;border-radius:8px 8px 0 0;z-index:2}
+.head{left:23px;top:14px;width:44px;height:39px;background:var(--k);border-radius:9px}
+.head::before{content:"";position:absolute;left:9px;top:10px;width:6px;height:8px;background:var(--ink);box-shadow:18px 0 var(--ink);animation:blink 3s infinite}
+.head::after{content:"";position:absolute;left:11px;top:23px;width:18px;height:8px;border-bottom:3px solid var(--ink);border-radius:0 0 12px 12px}
+.body{left:21px;top:52px;width:48px;height:50px;background:var(--s)}
+.arm{top:53px;width:18px;height:46px;background:linear-gradient(var(--s) 74%,var(--k) 0);transform-origin:50% 6px}
+.al{left:5px}.ar{left:67px;animation:wave .7s ease-in-out infinite alternate}
+.leg{top:100px;width:25px;height:48px;background:linear-gradient(var(--p) 80%,#333 0);transform-origin:50% 0}
+.ll{left:21px}.lr{left:44px}
+.sar{left:19px;top:98px;width:52px;height:40px;z-index:1;background:repeating-linear-gradient(90deg,#0000 0 10px,#fff6 10px 13px),repeating-linear-gradient(#168a5b 0 10px,#0f6b45 10px 14px)}
+.walk{animation:go 9s linear infinite}
+.walk .ll,.walk .al{animation:swing .5s ease-in-out infinite alternate}
+.walk .lr{animation:swing .5s ease-in-out infinite alternate-reverse}
+.rv{opacity:0;transform:translateY(70px) scale(.8);transition:.8s cubic-bezier(.2,1.5,.4,1)}
+.rv.l{transform:translateX(-90px) rotate(-8deg)}.rv.r{transform:translateX(90px) rotate(8deg)}
+.rv.in{opacity:1;transform:none}
+.conf{position:fixed;top:-20px;width:11px;height:11px;z-index:30;animation:fall 3s linear forwards;pointer-events:none}
+footer{background:var(--ink);color:#fff;text-align:center;padding:30px 20px calc(80px + env(safe-area-inset-bottom,0px))}
+footer a{display:inline-flex;gap:10px;align-items:center;color:var(--sun);font-weight:800;text-decoration:none;font-size:17px}
+footer a i{font-size:30px}
+@keyframes hop{50%{transform:translateY(-12px)}}
+@keyframes wave{from{transform:rotate(-155deg)}to{transform:rotate(-115deg)}}
+@keyframes swing{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+@keyframes blink{94%{transform:scaleY(.1)}}
+@keyframes drift{from{left:-110px}to{left:110%}}
+@keyframes float{50%{transform:translateY(-22px) rotate(25deg)}}
+@keyframes go{from{transform:translateX(-100px)}to{transform:translateX(430px)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+</head>
+<body class="lock">
+
+<!-- GANTI MUSIK: taruh file musik.mp3 di folder yang sama dengan index.html -->
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
+
+<div id="cover">
+  <div class="big outline" style="font-size:30px">Tasyakuran Khitanan</div>
+  <div class="char khitan"></div>
+  <h1 class="outline">Muhammad<br>Hisyam Maula</h1>
+  <button class="btn" id="open">Buka Undangan</button>
+</div>
+
+<div id="xp"></div>
+<button class="btn" id="mus" aria-label="Putar atau jeda musik">♪</button>
+
+<main>
+  <section style="padding-bottom:0;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding-left:0;padding-right:0">
+    <span class="cloud" style="top:40px"></span><span class="cloud" style="top:170px;animation-delay:-9s"></span>
+    <span class="cube" style="top:90px;left:30px"></span><span class="cube" style="top:250px;right:28px;background:var(--sun);animation-delay:-2s"></span>
+    <div class="rv" style="position:relative;padding:40px 20px">
+      <h2 class="outline">Tasyakuran Khitanan</h2>
+      <h1 class="outline">Muhammad<br>Hisyam Maula</h1>
+      <p style="margin-top:18px;font-weight:800">Anak Pertama dari<br>Bapak Zaky dan Ibu Afifah</p>
+    </div>
+    <div><div class="row"><div class="char khitan"></div></div><div class="ground"></div></div>
+  </section>
+
+  <section style="background:var(--grass)">
+    <div class="card rv l">
+      <p>Dengan segala kerendahan hati, kami bermaksud ingin mengundang Bapak/Ibu/Saudara/i sekalian untuk hadir dalam acara Tasyakuran Khitanan anak kami yang akan diselenggarakan pada:</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="outline rv">Acara</h2>
+    <div class="card rv r">
+      <p class="big" style="font-size:24px">Jum'at</p>
+      <p class="big" style="font-size:80px;color:var(--red)">01</p>
+      <p class="big" style="font-size:28px">Januari 2027</p>
+      <p class="btn" style="margin-top:16px;cursor:default">09.00 - 12.00 WIB</p>
+    </div>
+  </section>
+
+  <section style="background:var(--sun)">
+    <h2 class="outline rv">Lokasi</h2>
+    <div class="card rv l">
+      <p class="big" style="font-size:23px">KFC Citra Raya Cikupa</p>
+      <p style="margin:10px 0 20px">Jl. Citra Raya Boulevard, Cikupa, Kec. Cikupa, Kabupaten Tangerang, Banten 15710</p>
+      <a class="btn" style="background:var(--sky)" href="https://share.google/bTubQqCd1zPj99mXB" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> Buka Google Maps</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="card rv">
+      <p>Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila Bapak/Ibu/Saudara/i, berkenan hadir dan memberikan do’a serta ucapan selamat pada acara Tasyakuran Khitanan anak kami.</p>
+    </div>
+  </section>
+
+  <section style="padding:20px 0 0">
+    <h2 class="outline rv">Tasyakuran Khitanan</h2>
+    <h1 class="outline rv" style="font-size:58px;margin-bottom:24px">HISYAM</h1>
+    <div class="row rv">
+      <div class="char" style="--s:#ff5a4e;animation-delay:-.4s"></div>
+      <div class="char khitan"></div>
+      <div class="char" style="--s:#8b5cf6;animation-delay:-.9s"></div>
+    </div>
+    <div class="ground"></div>
+    <div style="background:var(--grass);height:160px;padding-top:4px"><div class="char walk" style="--s:#ffd23f"></div></div>
+  </section>
+
+  <footer>
+    <p>Website dibuat oleh</p>
+    <a href="https://www.instagram.com/kafadigital_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> kafadigital_</a>
+  </footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.char').forEach(c=>{
+  const bawah=c.classList.contains('khitan')?'<i class="leg ll"></i><i class="leg lr"></i><i class="sar"></i>':'<i class="leg ll"></i><i class="leg lr"></i>';
+  c.innerHTML='<i class="peci"></i><i class="head"></i><i class="arm al"></i><i class="body"></i><i class="arm ar"></i>'+bawah;
+});
+const bgm=$('#bgm'),mus=$('#mus');
+const play=()=>bgm.play().catch(()=>{});
+bgm.onplay=()=>mus.textContent='❚❚';
+bgm.onpause=()=>mus.textContent='♪';
+mus.onclick=()=>bgm.paused?play():bgm.pause();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause()});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.15});
+
+$('#open').onclick=()=>{
+  $('#cover').classList.add('go');
+  document.body.classList.remove('lock');
+  mus.style.display='block';
+  play();
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  for(let i=0;i<45;i++){
+    const k=document.createElement('span');
+    k.className='conf';
+    k.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()}s`;
+    document.body.append(k);
+    setTimeout(()=>k.remove(),4500);
+  }
+  setTimeout(()=>$('#cover').style.display='none',900);
+};
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $('#xp').style.width=(scrollY/h*100)+'%';
+},{passive:true});
+</script>
+</body>
+</html>

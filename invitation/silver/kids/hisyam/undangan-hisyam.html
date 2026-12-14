@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Undangan Tasyakuran Khitanan - Muhammad Hisyam Maula</title>
+  
+  <!-- Google Fonts: Fredoka (Gaya Bulat & Playful ala Game) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --roblox-red: #E2231A;
+      --roblox-red-dark: #A8130C;
+      --roblox-blue: #00A2FF;
+      --roblox-blue-dark: #0074B8;
+      --roblox-green: #2ECC71;
+      --roblox-green-dark: #1E9E54;
+      --roblox-yellow: #FFD21E;
+      --roblox-yellow-dark: #D49E00;
+      --roblox-purple: #8E44AD;
+      --roblox-dark: #1B1F2A;
+      --card-bg: #FFFFFF;
+      --sky-top: #38BDF8;
+      --sky-bottom: #E0F2FE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #111827;
+      color: var(--roblox-dark);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Container Khusus Tampilan Mobile (Max 480px di Desktop, Full di HP) */
+    .mobile-wrapper {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #38BDF8 0%, #7DD3FC 28%, #E0F2FE 65%, #FEF9C3 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Tekstur Studs (Titik-Titik Khas Balok Roblox / Lego) */
+    .stud-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.35) 22%, transparent 23%);
+      background-size: 22px 22px;
+    }
+
+    .stud-pattern-dark {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.08) 22%, transparent 23%);
+      background-size: 20px 20px;
+    }
+
+    /* Progress Bar Atas (Gaya Obby Stage Progress) */
+    .obby-progress-container {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 7px;
+      background: rgba(27, 31, 42, 0.25);
+      z-index: 90;
+    }
+
+    .obby-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--roblox-green), var(--roblox-yellow), var(--roblox-red));
+      transition: width 0.15s ease-out;
+    }
+
+    /* ================= SPLASH / COVER PEMBUKA ================= */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #0284C7 0%, #0EA5E9 50%, #38BDF8 100%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.75s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.6s ease;
+    }
+
+    #splash-screen.hide {
+      transform: translateY(-105%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .roblox-badge-top {
+      background: var(--roblox-dark);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      padding: 7px 18px;
+      border-radius: 12px;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: floatY 2.5s ease-in-out infinite;
+    }
+
+    .roblox-square-icon {
+      width: 16px;
+      height: 16px;
+      background: var(--roblox-red);
+      border: 3px solid #fff;
+      transform: rotate(15deg);
+      display: inline-block;
+    }
+
+    .splash-card {
+      background: #fff;
+      border: 4px solid var(--roblox-dark);
+      border-radius: 24px;
+      padding: 26px 20px;
+      width: 100%;
+      box-shadow: 0 10px 0 var(--roblox-dark);
+      position: relative;
+    }
+
+    .splash-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--roblox-red);
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-top: 10px;
+    }
+
+    .splash-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--roblox-dark);
+      background: var(--roblox-yellow);
+      border: 3px solid var(--roblox-dark);
+      border-radius: 14px;
+      padding: 8px 14px;
+      margin: 14px 0;
+      box-shadow: 0 4px 0 var(--roblox-dark);
+    }
+
+    /* ================= TOMBOL GAYA ROBLOX 3D ================= */
+    .btn-roblox {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: var(--roblox-green);
+      border: 3px solid var(--roblox-dark);
+      border-radius: 16px;
+      padding: 14px 26px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--roblox-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-roblox:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--roblox-dark);
+    }
+
+    .btn-roblox-blue {
+      background: var(--roblox-blue);
+    }
+
+    .btn-roblox-red {
+      background: var(--roblox-red);
+    }
+
+    .btn-roblox-yellow {
+      background: var(--roblox-yellow);
+      color: var(--roblox-dark);
+    }
+
+    .pulse-btn {
+      animation: pulseScale 1.8s infinite;
+    }
+
+    /* ================= ELEMEN DEKORASI LANGIT & BALOK ================= */
+    .sky-clouds {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 520px;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .cloud {
+      position: absolute;
+      background: #fff;
+      border: 3px solid var(--roblox-dark);
+      border-radius: 14px;
+      box-shadow: 0 5px 0 rgba(27, 31, 42, 0.15);
+      opacity: 0.92;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: #fff;
+      border: 3px solid var(--roblox-dark);
+      border-radius: 10px;
+    }
+
+    .cloud-1 {
+      width: 90px;
+      height: 32px;
+      top: 38px;
+      left: -100px;
+      animation: moveCloud 22s linear infinite;
+    }
+    .cloud-1::before { width: 38px; height: 24px; top: -15px; left: 14px; border-bottom: none; }
+    .cloud-1::after { width: 28px; height: 18px; top: -10px; right: 14px; border-bottom: none; }
+
+    .cloud-2 {
+      width: 110px;
+      height: 36px;
+      top: 120px;
+      left: -130px;
+      animation: moveCloud 29s linear 6s infinite;
+    }
+    .cloud-2::before { width: 46px; height: 26px; top: -16px; left: 18px; border-bottom: none; }
+    .cloud-2::after { width: 32px; height: 20px; top: -11px; right: 16px; border-bottom: none; }
+
+    .floating-stud {
+      position: absolute;
+      border: 3px solid var(--roblox-dark);
+      border-radius: 8px;
+      z-index: 2;
+      pointer-events: none;
+      animation: spinFloat 6s ease-in-out infinite;
+    }
+
+    /* ================= STRUKTUR SECTION ================= */
+    section {
+      position: relative;
+      z-index: 5;
+      padding: 24px 20px;
+    }
+
+    .hero-section {
+      padding-top: 44px;
+      padding-bottom: 30px;
+      text-align: center;
+    }
+
+    .event-pill {
+      display: inline-block;
+      background: var(--roblox-red);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border: 3px solid var(--roblox-dark);
+      border-radius: 50px;
+      box-shadow: 0 5px 0 var(--roblox-dark);
+      margin-bottom: 16px;
+    }
+
+    /* Karakter Roblox SVG Animasi */
+    .character-stage {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .character-glow {
+      position: absolute;
+      width: 175px;
+      height: 175px;
+      background: radial-gradient(circle, rgba(255,210,30,0.85) 0%, rgba(255,210,30,0) 70%);
+      border-radius: 50%;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    .roblox-avatar-svg {
+      width: 180px;
+      height: 195px;
+      position: relative;
+      z-index: 3;
+      animation: avatarBounce 2.2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    /* Animasi Tangan Melambai pada SVG */
+    .avatar-wave-arm {
+      transform-origin: 136px 86px;
+      animation: waveArm 1.4s ease-in-out infinite;
+    }
+
+    .avatar-left-arm {
+      transform-origin: 44px 86px;
+      animation: cheerArm 2.2s ease-in-out infinite;
+    }
+
+    .hero-name-box {
+      background: #fff;
+      border: 4px solid var(--roblox-dark);
+      border-radius: 24px;
+      padding: 22px 16px;
+      box-shadow: 0 8px 0 var(--roblox-dark);
+      position: relative;
+    }
+
+    .hero-name-box::before {
+      content: '★ PLAYER 1 ★';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--roblox-yellow);
+      color: var(--roblox-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 14px;
+      border: 3px solid var(--roblox-dark);
+      border-radius: 20px;
+    }
+
+    .child-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--roblox-blue-dark);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 0px rgba(0,0,0,0.08);
+    }
+
+    .parents-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .parents-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--roblox-dark);
+    }
+
+    /* ================= KARTU DIALOG ROBLOX ================= */
+    .roblox-card {
+      background: #fff;
+      border: 4px solid var(--roblox-dark);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 0 var(--roblox-dark);
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .card-header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--roblox-blue);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border: 3px solid var(--roblox-dark);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--roblox-dark);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .card-header-tag.red { background: var(--roblox-red); }
+    .card-header-tag.green { background: var(--roblox-green); }
+    .card-header-tag.yellow { background: var(--roblox-yellow); color: var(--roblox-dark); }
+
+    .body-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    /* ================= COUNTDOWN TIMER ================= */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .count-box {
+      background: var(--roblox-dark);
+      color: #fff;
+      border: 3px solid var(--roblox-dark);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+      box-shadow: 0 4px 0 #475569;
+    }
+
+    .count-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--roblox-yellow);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .count-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #CBD5E1;
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* ================= DETAIL ACARA & LOKASI ================= */
+    .info-block {
+      background: #F8FAFC;
+      border: 3px solid var(--roblox-dark);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .info-icon-box {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: 14px;
+      border: 3px solid var(--roblox-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--roblox-dark);
+      font-size: 22px;
+    }
+
+    .info-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748B;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+
+    .info-main {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--roblox-dark);
+      line-height: 1.3;
+    }
+
+    .info-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ================= BANNER BIRTHDAY PARTY HISYAM ================= */
+    .party-banner {
+      background: linear-gradient(135deg, var(--roblox-red) 0%, #FF5722 100%);
+      border: 4px solid var(--roblox-dark);
+      border-radius: 24px;
+      padding: 26px 18px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 8px 0 var(--roblox-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .party-subtitle {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--roblox-yellow);
+      text-shadow: 2px 2px 0 var(--roblox-dark);
+    }
+
+    .party-big-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #fff;
+      text-shadow: 0 4px 0 var(--roblox-dark);
+      margin-top: 4px;
+      animation: wiggleText 2.5s ease-in-out infinite;
+    }
+
+    /* ================= INTERACTIVE TAP CHEER ================= */
+    .cheer-box {
+      margin-top: 18px;
+      background: #FEFCE8;
+      border: 3px dashed var(--roblox-dark);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .coin-counter {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--roblox-dark);
+      margin-bottom: 10px;
+    }
+
+    /* ================= FOOTER IDENTITAS PEMBUAT ================= */
+    footer {
+      position: relative;
+      z-index: 5;
+      background: var(--roblox-dark);
+      color: #fff;
+      text-align: center;
+      padding: 28px 20px 36px;
+      border-top: 5px solid var(--roblox-yellow);
+      margin-top: 16px;
+    }
+
+    .footer-label {
+      font-size: 12px;
+      color: #94A3B8;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .creator-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #272D3D;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 2px solid #475569;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .creator-link:hover, .creator-link:active {
+      transform: scale(1.05);
+      border-color: var(--roblox-yellow);
+      color: var(--roblox-yellow);
+    }
+
+    /* ================= TOMBOL MUSIK MELAYANG ================= */
+    .music-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--roblox-yellow);
+      border: 3px solid var(--roblox-dark);
+      box-shadow: 0 5px 0 var(--roblox-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 95;
+      transition: transform 0.15s ease;
+    }
+
+    .music-fab:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--roblox-dark);
+    }
+
+    .music-fab.playing svg {
+      animation: spinSlow 4s linear infinite;
+    }
+
+    /* ================= ANIMASI SCROLL REVEAL ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px) scale(0.94);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-45px);
+      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(45px);
+      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal.active,
+    .reveal-left.active,
+    .reveal-right.active {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    /* Partikel Pop saat Klik */
+    .pop-particle {
+      position: fixed;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      z-index: 9999;
+      animation: flyUpFade 1s ease-out forwards;
+    }
+
+    /* ================= KEYFRAMES ================= */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes moveCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(620px); }
+    }
+
+    @keyframes avatarBounce {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      45% { transform: translateY(-14px) scaleY(1.03); }
+      55% { transform: translateY(-14px) scaleY(1.03); }
+      90% { transform: translateY(2px) scaleY(0.96); }
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(-58deg); }
+    }
+
+    @keyframes cheerArm {
+      0%, 100% { transform: rotate(8deg); }
+      50% { transform: rotate(24deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    @keyframes spinFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(18deg); }
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes wiggleText {
+      0%, 100% { transform: rotate(-1.5deg) scale(1); }
+      50% { transform: rotate(1.5deg) scale(1.04); }
+    }
+
+    @keyframes flyUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-85px) scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- PENGATURAN MUSIK LATAR (MP3)                                          -->
+  <!-- Ganti "musik.mp3" di bawah dengan nama file MP3 atau URL MP3 Anda     -->
+  <!-- ===================================================================== -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="mobile-wrapper stud-pattern">
+
+    <!-- Progress Bar Scroll Atas -->
+    <div class="obby-progress-container">
+      <div class="obby-progress-bar" id="obbyProgress"></div>
+    </div>
+
+    <!-- ================= LAYAR PEMBUKA (SPLASH SCREEN) ================= -->
+    <div id="splash-screen" class="stud-pattern">
+      <div class="roblox-badge-top">
+        <span class="roblox-square-icon"></span>
+        <span>SPECIAL INVITATION</span>
+      </div>
+
+      <div class="splash-card">
+        <!-- Mini Karakter Roblox Pembuka -->
+        <svg width="95" height="100" viewBox="0 0 180 195" style="animation: avatarBounce 2s infinite;">
+          <!-- Kepala -->
+          <rect x="62" y="18" width="56" height="50" rx="12" fill="#FFD21E" stroke="#1B1F2A" stroke-width="6"/>
+          <!-- Topi Merah -->
+          <path d="M58 32 Q90 12 122 32 L134 36 L58 36 Z" fill="#E2231A" stroke="#1B1F2A" stroke-width="5"/>
+          <!-- Mata & Senyum -->
+          <circle cx="78" cy="45" r="4.5" fill="#1B1F2A"/>
+          <circle cx="102" cy="45" r="4.5" fill="#1B1F2A"/>
+          <path d="M77 55 Q90 65 103 55" fill="none" stroke="#1B1F2A" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Badan -->
+          <rect x="52" y="72" width="76" height="64" rx="10" fill="#00A2FF" stroke="#1B1F2A" stroke-width="6"/>
+          <polygon points="90,84 95,96 108,96 98,104 102,116 90,108 78,116 82,104 72,96 85,96" fill="#FFD21E" stroke="#1B1F2A" stroke-width="3"/>
+          <!-- Tangan Kiri -->
+          <rect x="24" y="74" width="24" height="54" rx="8" fill="#FFD21E" stroke="#1B1F2A" stroke-width="6"/>
+          <!-- Tangan Kanan -->
+          <rect x="132" y="74" width="24" height="54" rx="8" fill="#FFD21E" stroke="#1B1F2A" stroke-width="6"/>
+          <!-- Kaki -->
+          <rect x="54" y="140" width="32" height="42" rx="7" fill="#2ECC71" stroke="#1B1F2A" stroke-width="6"/>
+          <rect x="94" y="140" width="32" height="42" rx="7" fill="#2ECC71" stroke="#1B1F2A" stroke-width="6"/>
+        </svg>
+
+        <div class="splash-title">Tasyakuran Khitanan</div>
+        <div class="splash-name">Muhammad Hisyam Maula</div>
+        <p style="font-size: 13px; color: #64748B; font-weight: 700; margin-bottom: 18px;">
+          Kepada Yth. Bapak/Ibu/Saudara/i
+        </p>
+
+        <button class="btn-roblox pulse-btn" id="openInviteBtn" style="width: 100%;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          BUKA UNDANGAN
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= DEKORASI LANGIT & BALOK MELAYANG ================= -->
+    <div class="sky-clouds">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <!-- Balok-balok Melayang -->
+      <div class="floating-stud" style="width: 24px; height: 24px; background: #FFD21E; top: 85px; left: 24px;"></div>
+      <div class="floating-stud" style="width: 20px; height: 20px; background: #E2231A; top: 155px; right: 26px; animation-delay: 1.2s;"></div>
+      <div class="floating-stud" style="width: 22px; height: 22px; background: #2ECC71; top: 310px; left: 18px; animation-delay: 2.1s;"></div>
+    </div>
+
+    <!-- ================= SECTION 1: HERO & KARAKTER ROBLOX ================= -->
+    <section class="hero-section">
+      <div class="event-pill reveal">
+        🎮 Tasyakuran Khitanan 🎮
+      </div>
+
+      <!-- Karakter Roblox Utama dengan Animasi Melambai & Melompat -->
+      <div class="character-stage reveal">
+        <div class="character-glow"></div>
+        <svg class="roblox-avatar-svg" viewBox="0 0 180 195">
+          <!-- Bayangan Bawah -->
+          <ellipse cx="90" cy="186" rx="46" ry="7" fill="rgba(27,31,42,0.22)"/>
+
+          <!-- Tangan Kanan (Melambai) -->
+          <g class="avatar-wave-arm">
+            <rect x="132" y="72" width="25" height="56" rx="9" fill="#FFD21E" stroke="#1B1F2A" stroke-width="6"/>
+            <rect x="132" y="72" width="25" height="18" rx="6" fill="#00A2FF" stroke="#1B1F2A" stroke-width="5"/>
+          </g>
+
+          <!-- Tangan Kiri -->
+          <g class="avatar-left-arm">
+            <rect x="23" y="72" width="25" height="56" rx="9" fill="#FFD21E" stroke="#1B1F2A" stroke-width="6"/>
+            <rect x="23" y="72" width="25" height="18" rx="6" fill="#00A2FF" stroke="#1B1F2A" stroke-width="5"/>
+          </g>
+
+          <!-- Kaki Kiri & Kanan -->
+          <rect x="53" y="138" width="33" height="44" rx="8" fill="#2ECC71" stroke="#1B1F2A" stroke-width="6"/>
+          <rect x="94" y="138" width="33" height="44" rx="8" fill="#2ECC71" stroke="#1B1F2A" stroke-width="6"/>
+          <!-- Sepatu -->
+          <rect x="51" y="168" width="37" height="14" rx="5" fill="#E2231A" stroke="#1B1F2A" stroke-width="5"/>
+          <rect x="92" y="168" width="37" height="14" rx="5" fill="#E2231A" stroke="#1B1F2A" stroke-width="5"/>
+
+          <!-- Badan (Torso) -->
+          <rect x="50" y="70" width="80" height="68" rx="12" fill="#00A2FF" stroke="#1B1F2A" stroke-width="6"/>
+          <!-- Emblem Bintang Robux di Dada -->
+          <polygon points="90,84 96,97 110,97 99,106 103,119 90,111 77,119 81,106 70,97 84,97" fill="#FFD21E" stroke="#1B1F2A" stroke-width="4" stroke-linejoin="round"/>
+
+          <!-- Kepala -->
+          <rect x="60" y="16" width="60" height="52" rx="14" fill="#FFD21E" stroke="#1B1F2A" stroke-width="6"/>
+
+          <!-- Topi / Mahkota Keren -->
+          <path d="M55 30 Q90 8 125 30 L138 35 L55 35 Z" fill="#E2231A" stroke="#1B1F2A" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="78" y="14" width="24" height="10" rx="4" fill="#FFD21E" stroke="#1B1F2A" stroke-width="4"/>
+
+          <!-- Wajah Ekspresif -->
+          <circle cx="77" cy="44" r="4.5" fill="#1B1F2A"/>
+          <circle cx="103" cy="44" r="4.5" fill="#1B1F2A"/>
+          <!-- Pipi Merona -->
+          <ellipse cx="69" cy="51" rx="4.5" ry="2.5" fill="#FF6B6B" opacity="0.7"/>
+          <ellipse cx="111" cy="51" rx="4.5" ry="2.5" fill="#FF6B6B" opacity="0.7"/>
+          <!-- Senyum Lebar -->
+          <path d="M77 54 Q90 65 103 54" fill="none" stroke="#1B1F2A" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Kartu Nama Utama -->
+      <div class="hero-name-box reveal">
+        <h1 class="child-name">Muhammad Hisyam Maula</h1>
+        <div class="parents-label">Anak Pertama dari</div>
+        <div class="parents-name">Bapak Zaky dan Ibu Afifah</div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: KATA PEMBUKA UNDANGAN ================= -->
+    <section>
+      <div class="roblox-card stud-pattern-dark reveal-left">
+        <div class="card-header-tag">
+          <span>📜</span>
+          <span>Undangan Acara</span>
+        </div>
+        <p class="body-text">
+          Dengan segala kerendahan hati, kami bermaksud ingin mengundang Bapak/Ibu/Saudara/i sekalian untuk hadir dalam acara ulang tahun anak kami yang akan diselenggarakan pada:
+        </p>
+
+        <!-- Hitung Mundur Waktu Acara -->
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 2px dashed #CBD5E1;">
+          <div style="font-family: 'Fredoka', sans-serif; font-size: 13px; font-weight: 700; color: var(--roblox-red); text-align: center; text-transform: uppercase;">
+            ⏳ Hitung Mundur Menuju Acara
+          </div>
+          <div class="countdown-grid" id="countdown">
+            <div class="count-box">
+              <span class="count-num" id="cd-days">00</span>
+              <span class="count-label">Hari</span>
+            </div>
+            <div class="count-box">
+              <span class="count-num" id="cd-hours">00</span>
+              <span class="count-label">Jam</span>
+            </div>
+            <div class="count-box">
+              <span class="count-num" id="cd-mins">00</span>
+              <span class="count-label">Menit</span>
+            </div>
+            <div class="count-box">
+              <span class="count-num" id="cd-secs">00</span>
+              <span class="count-label">Detik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: DETAIL WAKTU & LOKASI ================= -->
+    <section>
+      <div class="roblox-card reveal-right">
+        <div class="card-header-tag red">
+          <span>🗓️</span>
+          <span>Acara & Lokasi</span>
+        </div>
+
+        <!-- Blok Waktu Acara -->
+        <div class="info-block reveal">
+          <div class="info-icon-box" style="background: var(--roblox-yellow);">
+            ⏰
+          </div>
+          <div>
+            <div class="info-title">Acara</div>
+            <div class="info-main">Jum'at, 01 Januari 2027</div>
+            <div class="info-sub" style="color: var(--roblox-red); font-weight: 800;">
+              09.00 - 12.00 WIB
+            </div>
+          </div>
+        </div>
+
+        <!-- Blok Lokasi Acara -->
+        <div class="info-block reveal">
+          <div class="info-icon-box" style="background: var(--roblox-blue); color: #fff;">
+            📍
+          </div>
+          <div>
+            <div class="info-title">Lokasi</div>
+            <div class="info-main">KFC Citra Raya Cikupa</div>
+            <div class="info-sub">
+              Jl. Citra Raya Boulevard, Cikupa, Kec. Cikupa, Kabupaten Tangerang, Banten 15710
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Klik Langsung ke Google Maps -->
+        <div style="margin-top: 18px; text-align: center;" class="reveal">
+          <a href="https://share.google/bTubQqCd1zPj99mXB" target="_blank" rel="noopener noreferrer" class="btn-roblox btn-roblox-blue pulse-btn" style="width: 100%;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            Buka Lokasi di Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: PENUTUP & PARTY BANNER ================= -->
+    <section>
+      <div class="roblox-card stud-pattern-dark reveal">
+        <div class="card-header-tag green">
+          <span>✨</span>
+          <span>Do'a & Kehadiran</span>
+        </div>
+
+        <p class="body-text">
+          Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila Bapak/Ibu/Saudara/i, berkenan hadir dan memberikan do’a serta ucapan selamat pada acara ulang tahun anak kami.
+        </p>
+
+        <!-- Interaktif Mini Game Kumpulkan Koin Doa -->
+        <div class="cheer-box reveal">
+          <div class="coin-counter">
+            Koin Do'a Terkumpul: <span id="coinCount" style="color: var(--roblox-red); font-size: 20px;">0</span> 🪙
+          </div>
+          <button type="button" class="btn-roblox btn-roblox-yellow" id="cheerBtn" style="font-size: 15px; padding: 11px 20px;">
+            🎉 Tap Kirim Do'a & Selamat!
+          </button>
+        </div>
+      </div>
+
+      <!-- Banner Birthday Party HISYAM -->
+      <div class="party-banner stud-pattern reveal" style="margin-top: 22px;">
+        <!-- Karakter Mini Berdua di Banner -->
+        <div style="display: flex; justify-content: center; gap: 14px; margin-bottom: 10px;">
+          <span style="font-size: 28px; animation: floatY 1.8s infinite;">🎈</span>
+          <span style="font-size: 32px; animation: floatY 2.1s infinite 0.3s;">🎂</span>
+          <span style="font-size: 28px; animation: floatY 1.8s infinite 0.6s;">🎁</span>
+        </div>
+        <div class="party-subtitle">Birthday Party</div>
+        <div class="party-big-name">HISYAM</div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER IDENTITAS PEMBUAT WEBSITE ================= -->
+    <footer>
+      <div class="footer-label">Digital Invitation Created by</div>
+      <a href="https://www.instagram.com/kafadigital_/" target="_blank" rel="noopener noreferrer" class="creator-link">
+        <!-- Icon Instagram SVG -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>@kafadigital_</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <!-- ================= TOMBOL KONTROL MUSIK MELAYANG ================= -->
+  <button class="music-fab" id="musicToggleBtn" title="Putar / Jeda Musik">
+    <svg id="musicIcon" width="26" height="26" viewBox="0 0 24 24" fill="#1B1F2A">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+  </button>
+
+  <script>
+    // 1. LOGIKA BUKA UNDANGAN & BACKGROUND MUSIK MP3
+    const splashScreen = document.getElementById('splash-screen');
+    const openInviteBtn = document.getElementById('openInviteBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    let isPlaying = false;
+
+    function playMusic() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicToggleBtn.classList.add('playing');
+      }).catch((err) => {
+        console.log('Menunggu file musik.mp3 atau interaksi pengguna:', err);
+      });
+    }
+
+    function pauseMusic() {
+      bgMusic.pause();
+      isPlaying = false;
+      musicToggleBtn.classList.remove('playing');
+    }
+
+    openInviteBtn.addEventListener('click', () => {
+      splashScreen.classList.add('hide');
+      playMusic();
+      triggerScrollAnimations();
+    });
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
+    });
+
+    // 2. ANIMASI SAAT DI-SCROLL KE BAWAH (INTERSECTION OBSERVER)
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.14
+    });
+
+    function triggerScrollAnimations() {
+      revealElements.forEach((el) => observer.observe(el));
+    }
+
+    // Jalankan observer saat halaman dimuat
+    triggerScrollAnimations();
+
+    // 3. PROGRESS BAR ATAS SAAT SCROLL
+    const obbyProgress = document.getElementById('obbyProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      obbyProgress.style.width = scrollPercent + '%';
+    });
+
+    // 4. COUNTDOWN MENUJU 01 JANUARI 2027 PUKUL 09:00 WIB
+    const targetDate = new Date('2027-01-01T09:00:00+07:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('cd-days').innerText = '00';
+        document.getElementById('cd-hours').innerText = '00';
+        document.getElementById('cd-mins').innerText = '00';
+        document.getElementById('cd-secs').innerText = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').innerText = String(minutes).padStart(2, '0');
+      document.getElementById('cd-secs').innerText = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 5. EFEK INTERAKTIF KIRIM DO'A & KOIN ROBUX
+    const cheerBtn = document.getElementById('cheerBtn');
+    const coinCountEl = document.getElementById('coinCount');
+    let coins = 0;
+    const emojis = ['🪙', '⭐', '🎉', '❤️', '🎮', '✨'];
+
+    cheerBtn.addEventListener('click', (e) => {
+      coins += 10;
+      coinCountEl.innerText = coins;
+
+      for (let i = 0; i < 5; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'pop-particle';
+        particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        const offsetX = (Math.random() - 0.5) * 110;
+        const offsetY = (Math.random() - 0.5) * 40;
+        particle.style.left = (e.clientX + offsetX) + 'px';
+        particle.style.top = (e.clientY + offsetY) + 'px';
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 1000);
+      }
+    });
+  </script>
+</body>
+</html>
