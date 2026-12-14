@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Tasyakuran Khitanan - Muhammad Hisyam Maula</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--deep:#072a28;--green:#14594b;--gold:#d8b25a;--ivory:#fbf7ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:18px/1.6 Amiri,serif;color:var(--ivory);background:var(--deep);text-align:center}
+h1,h2,.head{font-family:Marcellus,serif;font-weight:400;line-height:1.3}
+h1{font-size:34px;color:var(--gold)}h2{font-size:25px;color:var(--gold)}
+#sky{position:fixed;top:0;bottom:0;left:50%;width:min(100%,430px);transform:translateX(-50%);overflow:hidden;background:linear-gradient(var(--deep),var(--green) 60%,#3b8a75)}
+.cloud{position:absolute;width:160px;height:42px;border-radius:40px;background:#fff;opacity:.16;animation:drift 30s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit;bottom:14px}
+.cloud::before{width:72px;height:66px;left:28px}
+.cloud::after{width:52px;height:48px;left:84px}
+main{position:relative;max-width:430px;margin:auto;overflow:hidden}
+body.lock{overflow:hidden}body.lock main{visibility:hidden}
+section{padding:46px 24px}
+#cover{position:fixed;inset:0;z-index:20;display:flex;overflow-y:auto;padding:24px;transition:opacity .8s,transform .8s}
+#cover>div{margin:auto;width:100%;max-width:380px}
+#cover.go{opacity:0;transform:translateY(-40px);pointer-events:none}
+.moon{width:58px;height:58px;border-radius:50%;margin:0 auto 24px;box-shadow:15px 9px 0 -1px var(--gold);animation:float 5s ease-in-out infinite}
+.star{position:relative;width:16px;height:16px;margin:20px auto;background:var(--gold);animation:spin 12s linear infinite}
+.star::after{content:"";position:absolute;inset:0;background:inherit;transform:rotate(45deg)}
+.card{background:var(--ivory);color:var(--deep);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;border-radius:190px 190px 16px 16px;padding:64px 22px 30px}
+.card h2{color:var(--green)}
+.guest{margin:8px 0 22px;padding:10px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font:24px Marcellus,serif;overflow-wrap:anywhere}
+.btn{display:inline-block;font:17px Marcellus,serif;background:var(--gold);color:var(--deep);border:0;border-radius:40px;padding:13px 28px;text-decoration:none;cursor:pointer}
+.arab{font-size:28px;direction:rtl;color:var(--gold);margin-bottom:18px}
+.date{font:76px/1.1 Marcellus,serif;color:var(--green)}
+#mus{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;width:50px;height:50px;padding:0;display:none}
+.mosque{display:block;width:100%;fill:var(--deep);margin-bottom:-1px}
+footer{background:var(--deep);padding:30px 20px calc(80px + env(safe-area-inset-bottom,0px))}
+footer a{display:inline-flex;gap:10px;align-items:center;color:var(--gold);text-decoration:none}
+footer a i{font-size:28px}
+.rv{opacity:0;transform:translateY(44px);transition:opacity 1.1s,transform 1.1s}
+.rv.in{opacity:1;transform:none}
+@keyframes drift{from{transform:translateX(-220px)}to{transform:translateX(460px)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body class="lock">
+
+<!-- GANTI MUSIK: taruh file musik.mp3 di folder yang sama dengan index.html -->
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
+
+<div id="sky">
+  <span class="cloud" style="top:6%"></span>
+  <span class="cloud" style="top:24%;scale:.7;animation-duration:44s;animation-delay:-20s"></span>
+  <span class="cloud" style="top:47%;scale:1.2;animation-duration:38s;animation-delay:-9s"></span>
+  <span class="cloud" style="top:68%;scale:.8;animation-duration:50s;animation-delay:-35s"></span>
+  <span class="cloud" style="top:86%;animation-delay:-15s"></span>
+</div>
+
+<div id="cover"><div>
+  <div class="moon"></div>
+  <p class="head">Tasyakuran Khitanan</p>
+  <h1>Muhammad Hisyam Maula</h1>
+  <div class="star"></div>
+  <p>Kepada Yth :<br>Bpk/Ibu/Saudara/i</p>
+  <p class="guest" id="tamu"></p>
+  <button class="btn" id="open">Buka Undangan</button>
+</div></div>
+
+<button class="btn" id="mus" aria-label="Putar atau jeda musik">♪</button>
+
+<main>
+  <section style="min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+    <div class="rv">
+      <p class="arab" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <h2>Tasyakuran Khitanan</h2>
+      <div class="star"></div>
+      <h1>Muhammad Hisyam Maula</h1>
+      <p style="margin-top:14px">Anak Pertama dari<br>Bapak Zaky dan Ibu Afifah</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card rv">
+      <p><b>Assalamu’alaikum Warahmatullahi Wabarakatuh</b></p>
+      <div class="star"></div>
+      <p>Dengan segala kerendahan hati, kami bermaksud ingin mengundang Bapak/Ibu/Saudara/i sekalian untuk hadir dalam acara Tasyakuran Khitanan anak kami yang akan diselenggarakan pada:</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card rv">
+      <h2>Acara</h2>
+      <p style="margin-top:12px">Jum'at</p>
+      <p class="date">01</p>
+      <p class="head" style="font-size:24px">Januari 2027</p>
+      <div class="star"></div>
+      <p>09.00 - 12.00 WIB</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card rv">
+      <h2>Lokasi</h2>
+      <p class="head" style="margin-top:14px;font-size:20px">KFC Citra Raya Cikupa</p>
+      <p style="margin:8px 0 20px">Jl. Citra Raya Boulevard, Cikupa, Kec. Cikupa, Kabupaten Tangerang, Banten 15710</p>
+      <a class="btn" href="https://share.google/bTubQqCd1zPj99mXB" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> Buka Google Maps</a>
+    </div>
+  </section>
+
+  <section class="rv">
+    <p>Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila Bapak/Ibu/Saudara/i, berkenan hadir dan memberikan do’a serta ucapan selamat pada acara Tasyakuran Khitanan anak kami.</p>
+    <div class="star"></div>
+    <p><b>Wassalamu’alaikum Warahmatullahi Wabarakatuh</b></p>
+    <p style="margin-top:28px">Kami yang berbahagia,<br>Bapak Zaky dan Ibu Afifah</p>
+    <h2 style="margin-top:28px">Tasyakuran Khitanan<br>HISYAM</h2>
+  </section>
+
+  <svg class="mosque" viewBox="0 0 430 120" aria-hidden="true"><path d="M0 120V95H30V40L37 18L44 40V95H90V75Q90 50 120 40Q150 50 150 75V85H160V65Q160 35 215 8Q270 35 270 65V85H280V75Q280 50 310 40Q340 50 340 75V95H386V40L393 18L400 40V95H430V120Z"/></svg>
+
+  <footer>
+    <p>Website dibuat oleh</p>
+    <a href="https://www.instagram.com/kafadigital_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> kafadigital_</a>
+  </footer>
+</main>
+
+<script>
+/* NAMA TAMU
+   Lewat link : index.html?to=Bapak+Ahmad
+   Tanpa link : ganti tulisan "Nama Tamu" di bawah ini */
+const NAMA_DEFAULT = "Nama Tamu";
+
+const $=s=>document.querySelector(s);
+$('#tamu').textContent=new URLSearchParams(location.search).get('to')||NAMA_DEFAULT;
+
+const bgm=$('#bgm'),mus=$('#mus');
+const play=()=>bgm.play().catch(()=>{});
+bgm.onplay=()=>mus.textContent='❚❚';
+bgm.onpause=()=>mus.textContent='♪';
+mus.onclick=()=>bgm.paused?play():bgm.pause();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause()});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.15});
+
+$('#open').onclick=()=>{
+  scrollTo(0,0);
+  $('#cover').classList.add('go');
+  document.body.classList.remove('lock');
+  mus.style.display='block';
+  play();
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  setTimeout(()=>$('#cover').style.display='none',900);
+};
+</script>
+</body>
+</html>
